@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -12,12 +12,20 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { generateAIArticleAction } from "@/lib/actions/ai-generation";
+import { getActiveWorkspaceBrandProfileAction } from "@/lib/actions/brand-profile.actions";
+import { BrandInjectionPicker } from "@/components/brand/BrandInjectionPicker";
+import { getDefaultTextBrandOptions } from "@/lib/services/brand-prompt.service";
+import type {
+  TextBrandInjectionOptions,
+  WorkspaceBrandProfileDTO,
+} from "@/lib/validations/brand-profile.schema";
 import { PenTool, Loader2, Check, Sparkles, BookOpen } from "lucide-react";
 
 type Props = {
   isOpen: boolean;
   onClose: () => void;
   onUseArticle: (content: string) => void;
+  brandProfile?: WorkspaceBrandProfileDTO | null;
 };
 
 const TONES = [
@@ -41,14 +49,44 @@ const LANGUAGES = [
   { id: "Japanese", label: "🇯🇵 日本語" },
 ];
 
-export function AIArticleWriterModal({ isOpen, onClose, onUseArticle }: Props) {
+export function AIArticleWriterModal({
+  isOpen,
+  onClose,
+  onUseArticle,
+  brandProfile: propBrandProfile,
+}: Props) {
   const [topic, setTopic] = useState("");
   const [selectedTone, setSelectedTone] = useState("professional");
   const [selectedLength, setSelectedLength] = useState("medium");
   const [selectedLanguage, setSelectedLanguage] = useState("Thai");
+  const [brandProfile, setBrandProfile] = useState<WorkspaceBrandProfileDTO | null>(
+    propBrandProfile ?? null
+  );
+  const [brandOptions, setBrandOptions] = useState<TextBrandInjectionOptions>(() =>
+    getDefaultTextBrandOptions(propBrandProfile ?? null)
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [generatedArticle, setGeneratedArticle] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    if (propBrandProfile) {
+      setBrandProfile(propBrandProfile);
+      setBrandOptions(getDefaultTextBrandOptions(propBrandProfile));
+      return;
+    }
+    let cancelled = false;
+    void getActiveWorkspaceBrandProfileAction().then((res) => {
+      if (!cancelled && res.success && res.profile) {
+        setBrandProfile(res.profile);
+        setBrandOptions(getDefaultTextBrandOptions(res.profile));
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, propBrandProfile]);
 
   const handleGenerate = async () => {
     if (!topic.trim()) {
@@ -65,7 +103,8 @@ export function AIArticleWriterModal({ isOpen, onClose, onUseArticle }: Props) {
         topic,
         selectedTone,
         selectedLength,
-        selectedLanguage
+        selectedLanguage,
+        brandOptions
       );
       if (res.success && res.article) {
         setGeneratedArticle(res.article);
@@ -182,6 +221,13 @@ export function AIArticleWriterModal({ isOpen, onClose, onUseArticle }: Props) {
                   </select>
                 </div>
               </div>
+
+              <BrandInjectionPicker
+                profile={brandProfile}
+                options={brandOptions}
+                onChange={setBrandOptions}
+                compact
+              />
             </div>
 
             {/* Right side: Preview area */}

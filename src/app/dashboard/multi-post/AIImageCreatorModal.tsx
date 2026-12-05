@@ -4,8 +4,14 @@ import React, { useState, useEffect, useCallback } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { generateAIImageAction } from "@/lib/actions/ai-generation";
+import { getActiveWorkspaceBrandProfileAction } from "@/lib/actions/brand-profile.actions";
 import { extractVisualPromptAction } from "@/lib/actions/visual-prompt";
+import { ImageLogoOverlayPicker } from "@/components/brand/ImageLogoOverlayPicker";
 import type { AIImageProvider, MediaGenerationMetadata } from "@/lib/validations/ai-media.schema";
+import type {
+  LogoPosition,
+  WorkspaceBrandProfileDTO,
+} from "@/lib/validations/brand-profile.schema";
 import { ImagePromptEditor, type PromptBuilderFields } from "./ImagePromptEditor";
 import { ImagePreviewPanel } from "./ImagePreviewPanel";
 import { Sparkles } from "lucide-react";
@@ -16,6 +22,7 @@ type Props = {
   onSelectImage: (url: string, meta?: MediaGenerationMetadata) => void;
   initialPrompt?: string;
   sourceContent?: string;
+  brandProfile?: WorkspaceBrandProfileDTO | null;
 };
 
 const STYLES = [
@@ -32,10 +39,26 @@ const PROVIDERS: Array<{ id: AIImageProvider; label: string; desc: string }> = [
   { id: "OPENAI", label: "🧠 OpenAI DALL-E 3 (ใช้คีย์สเปซ)", desc: "เข้าใจคำสั่งละเอียดแม่นยำ" },
 ];
 
-export function AIImageCreatorModal({ isOpen, onClose, onSelectImage, initialPrompt, sourceContent }: Props) {
+export function AIImageCreatorModal({
+  isOpen,
+  onClose,
+  onSelectImage,
+  initialPrompt,
+  sourceContent,
+  brandProfile: propBrandProfile,
+}: Props) {
   const [prompt, setPrompt] = useState("");
   const [selectedStyle, setSelectedStyle] = useState("photo");
   const [selectedProvider, setSelectedProvider] = useState<AIImageProvider>("FREE");
+  const [brandProfile, setBrandProfile] = useState<WorkspaceBrandProfileDTO | null>(
+    propBrandProfile ?? null
+  );
+  const [includeLogo, setIncludeLogo] = useState<boolean>(() =>
+    Boolean(propBrandProfile?.logoUrl && propBrandProfile?.useLogoByDefault)
+  );
+  const [logoPosition, setLogoPosition] = useState<LogoPosition>(
+    propBrandProfile?.logoPosition ?? "bottom-right"
+  );
   const [loading, setLoading] = useState(false);
   const [extracting, setExtracting] = useState(false);
   const [extractionBadge, setExtractionBadge] = useState<"llm" | "fallback" | null>(null);
@@ -81,6 +104,27 @@ export function AIImageCreatorModal({ isOpen, onClose, onSelectImage, initialPro
   }, [isOpen, rawContext]);
 
   useEffect(() => {
+    if (!isOpen) return;
+    if (propBrandProfile) {
+      setBrandProfile(propBrandProfile);
+      setIncludeLogo(Boolean(propBrandProfile.logoUrl && propBrandProfile.useLogoByDefault));
+      setLogoPosition(propBrandProfile.logoPosition);
+      return;
+    }
+    let cancelled = false;
+    void getActiveWorkspaceBrandProfileAction().then((res) => {
+      if (!cancelled && res.success && res.profile) {
+        setBrandProfile(res.profile);
+        setIncludeLogo(Boolean(res.profile.logoUrl && res.profile.useLogoByDefault));
+        setLogoPosition(res.profile.logoPosition);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, propBrandProfile]);
+
+  useEffect(() => {
     if (promptMode === "builder") {
       setPrompt([builder.subject, builder.setting, builder.style, builder.camera].filter(Boolean).join(", "));
     }
@@ -96,7 +140,10 @@ export function AIImageCreatorModal({ isOpen, onClose, onSelectImage, initialPro
     setPreviewUrl(null);
     setGenerationMeta(null);
     try {
-      const res = await generateAIImageAction(prompt, selectedStyle, selectedProvider);
+      const res = await generateAIImageAction(prompt, selectedStyle, selectedProvider, {
+        includeLogo: Boolean(brandProfile?.logoUrl && includeLogo),
+        logoPosition,
+      });
       if (res.success && res.asset) {
         setPreviewUrl(res.asset.fileUrl);
         setGenerationMeta(res.meta ?? null);
@@ -182,6 +229,14 @@ export function AIImageCreatorModal({ isOpen, onClose, onSelectImage, initialPro
                 ))}
               </div>
             </div>
+
+            <ImageLogoOverlayPicker
+              profile={brandProfile}
+              includeLogo={includeLogo}
+              logoPosition={logoPosition}
+              onToggleInclude={setIncludeLogo}
+              onChangePosition={setLogoPosition}
+            />
           </div>
 
           <ImagePreviewPanel loading={loading} extracting={extracting} previewUrl={previewUrl} generationMeta={generationMeta} onGenerate={handleGenerate} onUseImage={handleUseImage} />

@@ -83,9 +83,17 @@ export function StudioMediaDesignerCard({
               </div>
             )}
 
+            {mediaMeta?.logoWarning && (
+              <div className="p-3 bg-amber-500/12 border border-amber-500/30 rounded-xl text-xs text-amber-700 dark:text-amber-300 font-semibold flex items-start gap-2">
+                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{mediaMeta.logoWarning}</span>
+              </div>
+            )}
+
             <div className="p-3 bg-emerald-500/12 border border-emerald-500/30 rounded-xl text-xs text-emerald-700 dark:text-emerald-300 font-semibold flex items-center gap-2">
               <Check className="w-4 h-4 shrink-0" />
-              แนบไฟล์{mediaType === "video" ? "วิดีโอ" : "รูปภาพ"}สำเร็จแล้ว! พร้อมส่งออกเพื่อโพสต์
+              แนบไฟล์{mediaType === "video" ? "วิดีโอ" : "รูปภาพ"}สำเร็จแล้ว!
+              {mediaMeta?.logoApplied ? " (แปะ Logo แบรนด์เรียบร้อย)" : ""} พร้อมส่งออกเพื่อโพสต์
             </div>
 
             {mediaType === "image" && (

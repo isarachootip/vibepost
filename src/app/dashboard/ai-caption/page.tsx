@@ -3,6 +3,7 @@ import { getActiveWorkspaceContext } from "@/lib/actions/workspace";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { AICaptionClient } from "./AICaptionClient";
+import { mapBrandProfileToDTO } from "@/lib/repositories/brand-profile.repository";
 
 async function getUserWorkspaceRole(workspaceId: string) {
   const session = await auth();
@@ -46,5 +47,7 @@ export default async function AICaptionPage() {
     );
   }
 
-  return <AICaptionClient />;
+  const brandProfile = mapBrandProfileToDTO(workspace.name, workspace.brandProfile);
+
+  return <AICaptionClient key={workspace.id} brandProfile={brandProfile} />;
 }

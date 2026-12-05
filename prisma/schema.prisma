@@ -41,6 +41,7 @@ model Workspace {
   aiUsageLogs       AIUsageLog[]
   contentTopics     ContentTopic[]
   videoJobs         VideoGenerationJob[]
+  brandProfile      WorkspaceBrandProfile?
 }
 
 enum WorkspaceRole {
@@ -347,4 +348,40 @@ model VideoGenerationJob {
 
   @@index([workspaceId, createdAt])
   @@index([workspaceId, status])
+}
+
+// ─── Workspace Brand Info & Content Generation Profile ───
+
+model WorkspaceBrandProfile {
+  id                         String    @id @default(cuid())
+  workspaceId                String    @unique
+  logoUrl                    String?
+  logoPosition               String    @default("bottom-right")
+  logoScale                  Float     @default(0.16)
+  logoOpacity                Float     @default(0.92)
+  lineId                     String?
+  phone                      String?
+  website                    String?
+  address                    String?
+  openingHours               String?
+  socialLinks                String?
+  slogan                     String?
+  quotes                     String[]  @default([])
+  businessBio                String?
+  sellingPoints              String?
+  targetAudience             String?
+  brandTone                  String?
+  defaultCta                 String?
+  defaultHashtags            String[]  @default([])
+  forbiddenWords             String?
+  useLogoByDefault           Boolean   @default(true)
+  useLineIdByDefault         Boolean   @default(true)
+  usePhoneByDefault          Boolean   @default(true)
+  useSloganByDefault         Boolean   @default(true)
+  useContactExtrasByDefault  Boolean   @default(false)
+  useBrandContextByDefault   Boolean   @default(true)
+  useCtaAndHashtagsByDefault Boolean   @default(true)
+  workspace                  Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdAt                  DateTime  @default(now())
+  updatedAt                  DateTime  @updatedAt
 }

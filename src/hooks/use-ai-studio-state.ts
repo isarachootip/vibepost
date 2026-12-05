@@ -10,14 +10,22 @@ import { createDraftPost } from "@/lib/actions/posts";
 import type { MediaGenerationMetadata } from "@/lib/validations/ai-media.schema";
 import type { StudioAIUsageStats } from "@/app/dashboard/ai-studio/StudioUsageStatsBar";
 import type { ArticleFormatKey } from "@/app/dashboard/ai-studio/StudioArticleWriterCard";
+import { getDefaultTextBrandOptions } from "@/lib/services/brand-prompt.service";
+import type {
+  TextBrandInjectionOptions,
+  WorkspaceBrandProfileDTO,
+} from "@/lib/validations/brand-profile.schema";
 
-export function useAIStudioState() {
+export function useAIStudioState(brandProfile: WorkspaceBrandProfileDTO | null = null) {
   const router = useRouter();
 
   const [topic, setTopic] = useState("");
   const [selectedTone, setSelectedTone] = useState("professional");
   const [selectedLength, setSelectedLength] = useState("medium");
   const [selectedLanguage, setSelectedLanguage] = useState("Thai");
+  const [brandOptions, setBrandOptions] = useState<TextBrandInjectionOptions>(() =>
+    getDefaultTextBrandOptions(brandProfile)
+  );
   const [loadingArticle, setLoadingArticle] = useState(false);
 
   const [formats, setFormats] = useState<Record<ArticleFormatKey, string>>({
@@ -61,7 +69,13 @@ export function useAIStudioState() {
     setLoadingArticle(true);
     setError("");
     try {
-      const res = await generateAIArticleAction(topic, selectedTone, selectedLength, selectedLanguage);
+      const res = await generateAIArticleAction(
+        topic,
+        selectedTone,
+        selectedLength,
+        selectedLanguage,
+        brandOptions
+      );
       if (res.success && res.formats) {
         setFormats(res.formats);
         setSelectedFormat("longForm");
@@ -112,6 +126,7 @@ export function useAIStudioState() {
     selectedTone, setSelectedTone,
     selectedLength, setSelectedLength,
     selectedLanguage, setSelectedLanguage,
+    brandOptions, setBrandOptions,
     loadingArticle,
     formats, setFormats,
     selectedFormat, setSelectedFormat,

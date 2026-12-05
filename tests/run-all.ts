@@ -8,6 +8,7 @@ import { runGeminiClientTests } from "./gemini-client.test";
 import { runPublisherSweepTests } from "./publisher-sweep.test";
 import { runVeoFlowTests } from "./veo-flow.test";
 import { runShowcaseCurationTests } from "./showcase-curation.test";
+import { runBrandProfileTests } from "./brand-profile.test";
 
 async function main(): Promise<void> {
   console.log("Running test suite...");
@@ -21,6 +22,7 @@ async function main(): Promise<void> {
   await runPublisherSweepTests();
   await runVeoFlowTests();
   await runShowcaseCurationTests();
+  await runBrandProfileTests();
   console.log("All tests passed!");
 }
 

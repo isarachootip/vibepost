@@ -9,6 +9,7 @@ import { StudioArticleWriterCard } from "./StudioArticleWriterCard";
 import { StudioMediaDesignerCard } from "./StudioMediaDesignerCard";
 import { StudioDraftSavedDialog } from "./StudioDraftSavedDialog";
 import { useAIStudioState } from "@/hooks/use-ai-studio-state";
+import type { WorkspaceBrandProfileDTO } from "@/lib/validations/brand-profile.schema";
 import { Sparkles } from "lucide-react";
 
 type Connection = {
@@ -18,8 +19,14 @@ type Connection = {
   isActive: boolean;
 };
 
-export function AIStudioClient({ connections = [] }: { connections?: Connection[] }) {
-  const s = useAIStudioState();
+export function AIStudioClient({
+  connections = [],
+  brandProfile = null,
+}: {
+  connections?: Connection[];
+  brandProfile?: WorkspaceBrandProfileDTO | null;
+}) {
+  const s = useAIStudioState(brandProfile);
 
   return (
     <div className="p-2 md:p-6 space-y-8 animate-in fade-in duration-500 min-h-screen w-full max-w-[1600px] mx-auto">
@@ -57,6 +64,9 @@ export function AIStudioClient({ connections = [] }: { connections?: Connection[
           onLengthChange={s.setSelectedLength}
           selectedLanguage={s.selectedLanguage}
           onLanguageChange={s.setSelectedLanguage}
+          brandProfile={brandProfile}
+          brandOptions={s.brandOptions}
+          onBrandOptionsChange={s.setBrandOptions}
           loadingArticle={s.loadingArticle}
           formats={s.formats}
           selectedFormat={s.selectedFormat}
@@ -121,6 +131,7 @@ export function AIStudioClient({ connections = [] }: { connections?: Connection[
           s.setMediaMeta(meta ?? null);
         }}
         sourceContent={s.formats[s.selectedFormat].trim() || s.topic.trim()}
+        brandProfile={brandProfile}
       />
 
       <AIVideoStudioModal

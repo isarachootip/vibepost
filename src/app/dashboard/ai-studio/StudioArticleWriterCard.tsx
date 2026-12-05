@@ -4,6 +4,11 @@ import React from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { BrandInjectionPicker } from "@/components/brand/BrandInjectionPicker";
+import type {
+  TextBrandInjectionOptions,
+  WorkspaceBrandProfileDTO,
+} from "@/lib/validations/brand-profile.schema";
 import { BookOpen, Loader2, PenTool, Sparkles } from "lucide-react";
 
 export type ArticleFormatKey = "longForm" | "socialPost" | "marketingAida";
@@ -44,6 +49,9 @@ interface StudioArticleWriterCardProps {
   onLengthChange: (val: string) => void;
   selectedLanguage: string;
   onLanguageChange: (val: string) => void;
+  brandProfile: WorkspaceBrandProfileDTO | null;
+  brandOptions: TextBrandInjectionOptions;
+  onBrandOptionsChange: (next: TextBrandInjectionOptions) => void;
   loadingArticle: boolean;
   formats: Record<ArticleFormatKey, string>;
   selectedFormat: ArticleFormatKey;
@@ -61,6 +69,9 @@ export function StudioArticleWriterCard({
   onLengthChange,
   selectedLanguage,
   onLanguageChange,
+  brandProfile,
+  brandOptions,
+  onBrandOptionsChange,
   loadingArticle,
   formats,
   selectedFormat,
@@ -131,6 +142,12 @@ export function StudioArticleWriterCard({
               </select>
             </div>
           </div>
+
+          <BrandInjectionPicker
+            profile={brandProfile}
+            options={brandOptions}
+            onChange={onBrandOptionsChange}
+          />
 
           <Button
             variant="tactile"

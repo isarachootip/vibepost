@@ -20,6 +20,15 @@ import {
 import { inferVideoCategoryFromEnglish } from "@/lib/services/visual-prompt.service";
 import { executeImageGeneration } from "@/lib/services/image-provider.service";
 import { runGeminiContentWithFallback, type GeminiPart } from "@/lib/services/gemini-client.service";
+import { mapBrandProfileToDTO } from "@/lib/repositories/brand-profile.repository";
+import { buildBrandPromptSection } from "@/lib/services/brand-prompt.service";
+import { applyLogoOverlayToSavedFile } from "@/lib/services/logo-overlay.service";
+import {
+  imageBrandInjectionOptionsSchema,
+  textBrandInjectionOptionsSchema,
+  type ImageBrandInjectionOptions,
+  type TextBrandInjectionOptions,
+} from "@/lib/validations/brand-profile.schema";
 
 const UPLOAD_DIR = process.env.UPLOAD_DIR || "/app/uploads";
 const PUBLIC_BASE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://vibepost.online";
@@ -229,7 +238,8 @@ async function downloadAndSaveFile(fileUrl: string, extension: string): Promise<
 export async function generateAIImageAction(
   prompt: string,
   style: string = "photo",
-  provider: "FREE" | "GEMINI" | "OPENAI" = "FREE"
+  provider: "FREE" | "GEMINI" | "OPENAI" = "FREE",
+  rawBrandOptions?: ImageBrandInjectionOptions
 ) {
   try {
     const workspace = await getActiveWorkspaceContext();
@@ -303,6 +313,28 @@ export async function generateAIImageAction(
         downloadRemoteJpg: (remoteUrl: string) => downloadAndSaveFile(remoteUrl, "jpg"),
       }
     );
+
+    const parsedBrand = rawBrandOptions
+      ? imageBrandInjectionOptionsSchema.safeParse(rawBrandOptions)
+      : null;
+    const brandProfile = mapBrandProfileToDTO(workspace.name, workspace.brandProfile);
+
+    if (parsedBrand?.success && parsedBrand.data.includeLogo && brandProfile.logoUrl) {
+      const overlay = await applyLogoOverlayToSavedFile(
+        genResult.imageUrl,
+        brandProfile.logoUrl,
+        UPLOAD_DIR,
+        {
+          position: parsedBrand.data.logoPosition ?? brandProfile.logoPosition,
+          scale: brandProfile.logoScale,
+          opacity: brandProfile.logoOpacity,
+        }
+      );
+      genResult.meta.logoApplied = overlay.applied;
+      if (overlay.warning) {
+        genResult.meta.logoWarning = overlay.warning;
+      }
+    }
 
     await recordAIUsage(
       workspace.id,
@@ -722,7 +754,8 @@ export async function generateAIArticleAction(
   topic: string,
   tone: string = "professional",
   length: string = "medium",
-  language: string = "Thai"
+  language: string = "Thai",
+  rawBrandOptions?: TextBrandInjectionOptions
 ) {
   try {
     const workspace = await getActiveWorkspaceContext();
@@ -748,12 +781,20 @@ export async function generateAIArticleAction(
       };
     }
 
+    const parsedBrand = rawBrandOptions
+      ? textBrandInjectionOptionsSchema.safeParse(rawBrandOptions)
+      : null;
+    const brandProfile = mapBrandProfileToDTO(workspace.name, workspace.brandProfile);
+    const brandPromptBlock = parsedBrand?.success
+      ? buildBrandPromptSection(brandProfile, parsedBrand.data)
+      : "";
+
     // Set up the article writing prompt
     const systemPrompt = `You are an expert copywriter. Generate 3 distinct formats of content based on the topic.
 Write strictly in ${language} language.
 Use tone of voice: ${tone}.
 Target length/depth for the content: ${length}.
-
+${brandPromptBlock ? `\n${brandPromptBlock}\n` : ""}
 Format 1: Long-form Article (บทความยาวเป็นทางการ)
 Format 2: Social Media Caption (แคปชันโซเชียลสั้น มี Emojis & เว้นวรรคน่าอ่าน)
 Format 3: Marketing Copy / AIDA Structure (เนื้อหาเชิงโฆษณาตามหลัก AIDA: Attention, Interest, Desire, Action)
@@ -990,7 +1031,8 @@ export async function generateAICaptionsFromMediaAction(
   fileUrl: string,
   fileType: "image" | "video",
   context: string = "",
-  language: string = "Thai"
+  language: string = "Thai",
+  rawBrandOptions?: TextBrandInjectionOptions
 ) {
   try {
     const workspace = await getActiveWorkspaceContext();
@@ -1040,11 +1082,19 @@ export async function generateAICaptionsFromMediaAction(
       console.warn("Could not read file for multimodal caption, using text-only fallback:", readErr.message);
     }
 
+    const parsedBrand = rawBrandOptions
+      ? textBrandInjectionOptionsSchema.safeParse(rawBrandOptions)
+      : null;
+    const brandProfile = mapBrandProfileToDTO(workspace.name, workspace.brandProfile);
+    const brandPromptBlock = parsedBrand?.success
+      ? buildBrandPromptSection(brandProfile, parsedBrand.data)
+      : "";
+
     const contextText = context.trim()
       ? `\nAdditional context provided by the user: "${context.trim()}"`
       : "";
 
-    const systemInstruction = `You are an expert social media copywriter. Generate 5 distinct captions for the provided ${fileType === "video" ? "video" : "image"}.${contextText}
+    const systemInstruction = `You are an expert social media copywriter. Generate 5 distinct captions for the provided ${fileType === "video" ? "video" : "image"}.${contextText}${brandPromptBlock ? `\n\n${brandPromptBlock}` : ""}
 
 Write ALL captions strictly in ${language} language.
 

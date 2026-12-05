@@ -48,6 +48,18 @@ export function ImagePreviewPanel({
             <div className="aspect-square w-full rounded-xl overflow-hidden border border-border/60 shadow-md bg-[var(--surface-recessed)]">
               <img src={previewUrl} alt="AI Preview" className="w-full h-full object-cover" />
             </div>
+            {generationMeta?.logoApplied && (
+              <div className="p-2 bg-emerald-500/12 border border-emerald-500/30 rounded-xl text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold flex items-center gap-1.5">
+                <Check className="w-3.5 h-3.5 shrink-0" />
+                แปะ Logo ของ Workspace ลงบนภาพเรียบร้อยแล้ว
+              </div>
+            )}
+            {generationMeta?.logoWarning && (
+              <div className="p-2 bg-amber-500/12 border border-amber-500/30 rounded-xl text-[11px] text-amber-700 dark:text-amber-300 font-semibold flex items-start gap-1.5">
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                <span>{generationMeta.logoWarning}</span>
+              </div>
+            )}
             {generationMeta?.usedFallback && (
               <div className="p-2.5 bg-amber-500/12 border border-amber-500/30 rounded-xl text-[11px] text-amber-700 dark:text-amber-300 font-semibold flex items-start gap-2">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />

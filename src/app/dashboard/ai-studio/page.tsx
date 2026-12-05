@@ -3,6 +3,7 @@ import { getActiveWorkspaceContext } from "@/lib/actions/workspace";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { AIStudioClient } from "./AIStudioClient";
+import { mapBrandProfileToDTO } from "@/lib/repositories/brand-profile.repository";
 
 async function getUserWorkspaceRole(workspaceId: string) {
   const session = await auth();
@@ -53,5 +54,7 @@ export default async function AIStudioPage() {
     isActive: c.isActive,
   }));
 
-  return <AIStudioClient connections={connections} />;
+  const brandProfile = mapBrandProfileToDTO(workspace.name, workspace.brandProfile);
+
+  return <AIStudioClient key={workspace.id} connections={connections} brandProfile={brandProfile} />;
 }

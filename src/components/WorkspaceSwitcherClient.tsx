@@ -7,6 +7,7 @@ import { createNewWorkspace, switchActiveWorkspace } from "@/lib/actions/workspa
 export interface WorkspaceSummary {
   id: string;
   name: string;
+  logoUrl?: string | null;
 }
 
 export function WorkspaceSwitcherClient({
@@ -73,9 +74,20 @@ export function WorkspaceSwitcherClient({
         className="neu-raised w-full flex items-center justify-between border border-[var(--border-control)] hover:border-primary/40 px-3 py-2 rounded-2xl transition-all cursor-pointer"
       >
         <div className="flex items-center gap-2.5 truncate">
-          <div className="neu-tint-primary size-7 rounded-lg flex items-center justify-center text-[11px] font-extrabold shrink-0">
-            {activeWorkspace.name.substring(0, 2).toUpperCase()}
-          </div>
+          {activeWorkspace.logoUrl ? (
+            <div className="size-7 rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--surface-recessed)] shrink-0 flex items-center justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={activeWorkspace.logoUrl}
+                alt={activeWorkspace.name}
+                className="w-full h-full object-contain p-0.5"
+              />
+            </div>
+          ) : (
+            <div className="neu-tint-primary size-7 rounded-lg flex items-center justify-center text-[11px] font-extrabold shrink-0">
+              {activeWorkspace.name.substring(0, 2).toUpperCase()}
+            </div>
+          )}
           <div className="flex flex-col text-left truncate">
             <span className="text-xs font-bold text-foreground truncate">
               {activeWorkspace.name}
@@ -108,15 +120,26 @@ export function WorkspaceSwitcherClient({
                           : "text-foreground/85 hover:bg-muted/60"
                       }`}
                     >
-                      <div
-                        className={`size-5 rounded-lg flex items-center justify-center text-[10px] font-bold shrink-0 ${
-                          isSelected
-                            ? "neu-tint-primary"
-                            : "bg-muted text-muted-foreground"
-                        }`}
-                      >
-                        {ws.name.substring(0, 2).toUpperCase()}
-                      </div>
+                      {ws.logoUrl ? (
+                        <div className="size-5 rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--surface-recessed)] shrink-0 flex items-center justify-center">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={ws.logoUrl}
+                            alt={ws.name}
+                            className="w-full h-full object-contain p-0.5"
+                          />
+                        </div>
+                      ) : (
+                        <div
+                          className={`size-5 rounded-lg flex items-center justify-center text-[10px] font-bold shrink-0 ${
+                            isSelected
+                              ? "neu-tint-primary"
+                              : "bg-muted text-muted-foreground"
+                          }`}
+                        >
+                          {ws.name.substring(0, 2).toUpperCase()}
+                        </div>
+                      )}
                       <span className="truncate">{ws.name}</span>
                       {isSelected && (
                         <Check className="ml-auto size-3.5 shrink-0 text-primary-ink" />

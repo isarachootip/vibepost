@@ -6,6 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { generateAICaptionsFromMediaAction } from "@/lib/actions/ai-generation";
+import { BrandInjectionPicker } from "@/components/brand/BrandInjectionPicker";
+import { getDefaultTextBrandOptions } from "@/lib/services/brand-prompt.service";
+import type {
+  TextBrandInjectionOptions,
+  WorkspaceBrandProfileDTO,
+} from "@/lib/validations/brand-profile.schema";
 import {
   Sparkles,
   Upload,
@@ -88,7 +94,11 @@ type Captions = {
   informative: string;
 };
 
-export function AICaptionClient() {
+export function AICaptionClient({
+  brandProfile = null,
+}: {
+  brandProfile?: WorkspaceBrandProfileDTO | null;
+}) {
   const router = useRouter();
 
   // Upload state
@@ -102,6 +112,9 @@ export function AICaptionClient() {
   // Generation state
   const [context, setContext] = useState("");
   const [language, setLanguage] = useState("Thai");
+  const [brandOptions, setBrandOptions] = useState<TextBrandInjectionOptions>(() =>
+    getDefaultTextBrandOptions(brandProfile)
+  );
   const [isGenerating, setIsGenerating] = useState(false);
   const [captions, setCaptions] = useState<Captions | null>(null);
   const [genError, setGenError] = useState("");
@@ -198,7 +211,8 @@ export function AICaptionClient() {
         uploadedFileUrl,
         mediaType,
         context,
-        language
+        language,
+        brandOptions
       );
       if (res.success && res.captions) {
         setCaptions(res.captions as Captions);
@@ -394,6 +408,13 @@ export function AICaptionClient() {
                 ))}
               </select>
             </div>
+
+            <BrandInjectionPicker
+              profile={brandProfile}
+              options={brandOptions}
+              onChange={setBrandOptions}
+              compact
+            />
 
             {genError && (
               <div className="p-3 bg-destructive/10 border border-destructive/25 text-destructive rounded-xl text-xs font-semibold">

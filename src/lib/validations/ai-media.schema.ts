@@ -71,4 +71,6 @@ export interface MediaGenerationMetadata {
   actualModel: string;
   usedFallback: boolean;
   fallbackReason?: string;
+  logoApplied?: boolean;
+  logoWarning?: string;
 }

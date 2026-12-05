@@ -29,19 +29,31 @@ export async function getUserWorkspaces() {
 
   // Super Admin sees ALL workspaces
   if (userRole === 'ADMIN') {
-    return await prisma.workspace.findMany({
-      orderBy: { createdAt: 'asc' }
+    const allWorkspaces = await prisma.workspace.findMany({
+      orderBy: { createdAt: 'asc' },
+      include: { brandProfile: { select: { logoUrl: true } } },
     })
+    return allWorkspaces.map((w) => ({
+      ...w,
+      logoUrl: w.brandProfile?.logoUrl ?? null,
+    }))
   }
 
   // Regular users see only their workspaces
   const members = await prisma.workspaceMember.findMany({
     where: { userId: userId },
-    include: { workspace: true },
+    include: {
+      workspace: {
+        include: { brandProfile: { select: { logoUrl: true } } },
+      },
+    },
     orderBy: { joinedAt: 'asc' }
   })
 
-  return members.map(m => m.workspace)
+  return members.map((m) => ({
+    ...m.workspace,
+    logoUrl: m.workspace.brandProfile?.logoUrl ?? null,
+  }))
 }
 
 export async function getActiveWorkspaceContext() {
@@ -71,6 +83,7 @@ export async function getActiveWorkspaceContext() {
       include: {
         socialConnections: { omit: SOCIAL_SECRET_OMIT },
         promptConfigs: { omit: PROMPT_SECRET_OMIT },
+        brandProfile: true,
         _count: { select: { posts: true, mediaAssets: true, members: true } }
       }
     })
@@ -90,6 +103,7 @@ export async function getActiveWorkspaceContext() {
         include: {
           socialConnections: { omit: SOCIAL_SECRET_OMIT },
           promptConfigs: { omit: PROMPT_SECRET_OMIT },
+          brandProfile: true,
           _count: {
             select: { posts: true, mediaAssets: true, members: true }
           }
@@ -107,6 +121,7 @@ export async function getActiveWorkspaceContext() {
           include: {
             socialConnections: { omit: SOCIAL_SECRET_OMIT },
             promptConfigs: { omit: PROMPT_SECRET_OMIT },
+            brandProfile: true,
             _count: {
               select: { posts: true, mediaAssets: true, members: true }
             }

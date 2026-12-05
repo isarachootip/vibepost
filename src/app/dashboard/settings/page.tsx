@@ -7,6 +7,8 @@ import { APIKeyRow } from "./APIKeyRow";
 import { DailyVideoQuotaCard } from "./DailyVideoQuotaCard";
 import { WorkspaceShowcaseCard } from "./WorkspaceShowcaseCard";
 import { SettingsSummaryBanner } from "./SettingsSummaryBanner";
+import { WorkspaceBrandInfoCard } from "./WorkspaceBrandInfoCard";
+import { mapBrandProfileToDTO } from "@/lib/repositories/brand-profile.repository";
 import { getBangkokDayRange } from "@/lib/services/veo-quota.service";
 
 interface ProviderMeta {
@@ -77,6 +79,7 @@ export default async function SettingsPage() {
   };
 
   const configs = workspace.promptConfigs || [];
+  const brandProfile = mapBrandProfileToDTO(workspace.name, workspace.brandProfile);
   const activeText = AI_PROVIDERS.find((p) => p.category === "text" && configs.some((c) => c.provider === p.id && c.isActive));
   const activeMedia = AI_PROVIDERS.find((p) => p.category === "media" && configs.some((c) => c.provider === p.id && c.isActive));
   const hasGeminiKey = configs.some((c) => c.provider === "GEMINI" && c.isActive);
@@ -112,6 +115,12 @@ export default async function SettingsPage() {
         activeTextLabel={activeText ? `${activeText.icon} ${activeText.name}` : "⚠️ ยังไม่ได้ตั้งค่า"}
         activeImageLabel={hasGeminiKey ? "Google Imagen 4.0 / Gemini Image" : hasOpenAIKey ? "OpenAI DALL-E 3" : "Free Stable Diffusion"}
         activeVideoLabel={hasGeminiKey ? "🎬 Google Flow (Veo 3.1)" : activeMedia ? `${activeMedia.icon} ${activeMedia.name}` : "📼 Curated Stock (Pexels)"}
+      />
+
+      <WorkspaceBrandInfoCard
+        key={workspace.id}
+        initialProfile={brandProfile}
+        isReadOnly={!isAdmin}
       />
 
       <section className="neu-raised rounded-3xl border border-[var(--border)] p-6 space-y-4">
