@@ -136,7 +136,7 @@ export function StudioAutoPostModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl p-6 md:p-8">
+      <DialogContent className="w-[calc(100%-2rem)] sm:max-w-4xl lg:max-w-5xl max-h-[92vh] overflow-y-auto overflow-x-hidden rounded-3xl p-6 md:p-8">
         <DialogHeader className="border-b border-border/60 pb-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -214,9 +214,9 @@ export function StudioAutoPostModal({
               </div>
             )}
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Left Column: Social Feed Preview */}
-              <div className="lg:col-span-6 space-y-3">
+              <div className="lg:col-span-6 min-w-0 space-y-3">
                 <Label className="text-xs font-bold text-muted-foreground uppercase tracking-wider block">
                   ตัวอย่างโพสต์บนหน้าฟีด (Preview &amp; Fine-tune)
                 </Label>
@@ -243,7 +243,7 @@ export function StudioAutoPostModal({
                   <Textarea
                     value={postContent}
                     onChange={(e) => setPostContent(e.target.value)}
-                    className="w-full text-xs leading-relaxed min-h-[140px] max-h-[220px] rounded-xl"
+                    className="w-full text-xs leading-relaxed min-h-[160px] max-h-[260px] rounded-xl"
                     placeholder="พิมพ์หรือแก้ไขข้อความแคปชัน..."
                   />
 
@@ -276,7 +276,7 @@ export function StudioAutoPostModal({
               </div>
 
               {/* Right Column: Publishing Controls */}
-              <div className="lg:col-span-6 space-y-5 flex flex-col justify-between">
+              <div className="lg:col-span-6 min-w-0 space-y-5">
                 <div className="space-y-5">
                   {/* Channel Selection */}
                   <div className="space-y-2.5">
@@ -304,7 +304,7 @@ export function StudioAutoPostModal({
                         เพื่อผูก Facebook หรือ Instagram ก่อน
                       </div>
                     ) : (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[160px] overflow-y-auto pr-1">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[220px] overflow-y-auto overflow-x-hidden pr-1">
                         {connections.map((conn) => {
                           const isChecked = selectedChannels.includes(conn.id);
                           return (
@@ -312,7 +312,7 @@ export function StudioAutoPostModal({
                               key={conn.id}
                               type="button"
                               onClick={() => toggleChannel(conn.id)}
-                              className={`p-3 rounded-xl border text-left transition-all text-xs flex items-center justify-between gap-2 ${
+                              className={`min-w-0 p-3 rounded-xl border text-left transition-all text-xs flex items-center justify-between gap-2 ${
                                 isChecked
                                   ? "neu-selected-primary font-bold"
                                   : "neu-pressed border-border/60 text-muted-foreground hover:text-foreground"
@@ -350,24 +350,24 @@ export function StudioAutoPostModal({
                       <button
                         type="button"
                         onClick={() => setPublishMode("instant")}
-                        className={`py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+                        className={`py-2.5 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                           publishMode === "instant"
                             ? "bg-[var(--surface-elevated)] text-foreground shadow-sm border border-border/70"
                             : "text-muted-foreground hover:text-foreground"
                         }`}
                       >
-                        <Zap className="w-3.5 h-3.5 text-amber-500" /> โพสต์ทันที (Post Now)
+                        <Zap className="w-3.5 h-3.5 shrink-0 text-amber-500" /> โพสต์ทันที (Post Now)
                       </button>
                       <button
                         type="button"
                         onClick={() => setPublishMode("scheduled")}
-                        className={`py-2 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+                        className={`py-2.5 px-3 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap ${
                           publishMode === "scheduled"
                             ? "bg-[var(--surface-elevated)] text-foreground shadow-sm border border-border/70"
                             : "text-muted-foreground hover:text-foreground"
                         }`}
                       >
-                        <CalendarIcon className="w-3.5 h-3.5 text-primary" /> ตั้งเวลา Auto-Post
+                        <CalendarIcon className="w-3.5 h-3.5 shrink-0 text-primary" /> ตั้งเวลา Auto-Post
                       </button>
                     </div>
 
@@ -384,50 +384,50 @@ export function StudioAutoPostModal({
                     )}
                   </div>
                 </div>
+              </div>
+            </div>
 
-                {/* Footer Actions */}
-                <div className="pt-4 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={onOpenAdvancedWizard}
-                    className="text-xs font-bold text-muted-foreground hover:text-primary flex items-center gap-1.5 transition-colors"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" /> เปิดใน AI Publisher (ขั้นสูง)
-                  </button>
+            {/* Footer Actions */}
+            <div className="pt-4 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={onOpenAdvancedWizard}
+                className="text-xs font-bold text-muted-foreground hover:text-primary flex items-center gap-1.5 transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5" /> เปิดใน AI Publisher (ขั้นสูง)
+              </button>
 
-                  <div className="flex items-center gap-2 w-full sm:w-auto">
-                    <Button
-                      variant="neu"
-                      type="button"
-                      onClick={onClose}
-                      disabled={isSubmitting}
-                      className="text-xs font-bold rounded-xl h-11 px-4 flex-1 sm:flex-none"
-                    >
-                      ยกเลิก
-                    </Button>
-                    <Button
-                      variant="tactile"
-                      type="button"
-                      onClick={handleSubmit}
-                      disabled={isSubmitting || connections.length === 0}
-                      className="text-xs font-bold rounded-xl h-11 px-6 flex-1 sm:flex-none flex items-center justify-center gap-2"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin" /> กำลังบันทึกโพสต์...
-                        </>
-                      ) : publishMode === "instant" ? (
-                        <>
-                          <Zap className="w-4 h-4" /> ยืนยันโพสต์ทันที
-                        </>
-                      ) : (
-                        <>
-                          <CalendarIcon className="w-4 h-4" /> ยืนยันตั้งเวลา Auto-Post
-                        </>
-                      )}
-                    </Button>
-                  </div>
-                </div>
+              <div className="flex items-center gap-2.5 w-full sm:w-auto">
+                <Button
+                  variant="neu"
+                  type="button"
+                  onClick={onClose}
+                  disabled={isSubmitting}
+                  className="text-xs font-bold rounded-xl h-11 px-5 flex-1 sm:flex-none"
+                >
+                  ยกเลิก
+                </Button>
+                <Button
+                  variant="tactile"
+                  type="button"
+                  onClick={handleSubmit}
+                  disabled={isSubmitting || connections.length === 0}
+                  className="text-xs font-bold rounded-xl h-11 px-6 flex-1 sm:flex-none flex items-center justify-center gap-2"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" /> กำลังบันทึกโพสต์...
+                    </>
+                  ) : publishMode === "instant" ? (
+                    <>
+                      <Zap className="w-4 h-4" /> ยืนยันโพสต์ทันที
+                    </>
+                  ) : (
+                    <>
+                      <CalendarIcon className="w-4 h-4" /> ยืนยันตั้งเวลา Auto-Post
+                    </>
+                  )}
+                </Button>
               </div>
             </div>
           </div>
