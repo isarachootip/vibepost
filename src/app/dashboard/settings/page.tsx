@@ -20,7 +20,7 @@ interface ProviderMeta {
 }
 
 const AI_PROVIDERS: ProviderMeta[] = [
-  { id: "GEMINI", name: "Google Gemini & Flow (Veo 3.1)", description: "Gemini 3.x, Imagen 4.0 และวิดีโอ Google Flow (Veo 3.1 Fast / Standard)", icon: "🤖", category: "text" },
+  { id: "GEMINI", name: "Google Gemini & Video AI", description: "Gemini 3.x, Imagen 4.0 และวิดีโอ Gemini Omni 1.2 Flash (ต้องเปิด Paid Billing)", icon: "🤖", category: "text" },
   { id: "OPENAI", name: "OpenAI / ChatGPT", description: "GPT-4o, GPT-4 Turbo — ผลลัพธ์สูง", icon: "⚡", category: "text" },
   { id: "CLAUDE", name: "Anthropic Claude", description: "Claude 3.5 Sonnet — เขียนได้ดีมาก", icon: "🧠", category: "text" },
   { id: "OPENROUTER", name: "OpenRouter AI", description: "รวมหลาย model ผ่าน API เดียว", icon: "🔀", category: "text" },
@@ -91,7 +91,7 @@ export default async function SettingsPage() {
         <div>
           <h1 className="font-display text-2xl text-foreground mb-1">⚙️ Settings — {workspace.name}</h1>
           <p className="text-muted-foreground text-xs sm:text-sm">
-            ตั้งค่า API Key Vault, Google Flow (Veo 3.1), โควตา AI และการแสดงผลหน้าแรก
+            ตั้งค่า API Key Vault, Gemini Video AI, โควตา AI และการแสดงผลหน้าแรก
           </p>
         </div>
         {userInfo && (
@@ -114,7 +114,7 @@ export default async function SettingsPage() {
       <SettingsSummaryBanner
         activeTextLabel={activeText ? `${activeText.icon} ${activeText.name}` : "⚠️ ยังไม่ได้ตั้งค่า"}
         activeImageLabel={hasGeminiKey ? "Google Imagen 4.0 / Gemini Image" : hasOpenAIKey ? "OpenAI DALL-E 3" : "Free Stable Diffusion"}
-        activeVideoLabel={hasGeminiKey ? "🎬 Google Flow (Veo 3.1)" : activeMedia ? `${activeMedia.icon} ${activeMedia.name}` : "📼 Curated Stock (Pexels)"}
+        activeVideoLabel={hasGeminiKey ? "🎬 Gemini Video AI (Omni 1.2)" : activeMedia ? `${activeMedia.icon} ${activeMedia.name}` : "📼 Curated Stock (Pexels)"}
       />
 
       <WorkspaceBrandInfoCard
@@ -124,7 +124,7 @@ export default async function SettingsPage() {
       />
 
       <section className="neu-raised rounded-3xl border border-[var(--border)] p-6 space-y-4">
-        <h2 className="font-display text-base text-foreground">✍️ 1. เครื่องมือเขียนบทความ &amp; Google Gemini / Flow</h2>
+        <h2 className="font-display text-base text-foreground">✍️ 1. เครื่องมือเขียนบทความ &amp; Google Gemini AI</h2>
         <div className="space-y-3">
           {AI_PROVIDERS.filter((p) => p.category === "text").map((provider) => {
             const config = configs.find((c) => c.provider === provider.id);

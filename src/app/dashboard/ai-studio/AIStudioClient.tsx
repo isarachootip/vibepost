@@ -40,7 +40,7 @@ export function AIStudioClient({
               AI Creator <span className="text-primary">Studio</span>
             </h1>
             <p className="text-muted-foreground font-medium text-sm mt-0.5">
-              แต่งบทความระดับคุณภาพ สร้างรูปภาพ และผลิตคลิปวิดีโอด้วย Google Flow (Veo 3.1) ครบจบในที่เดียว
+              แต่งบทความระดับคุณภาพ สร้างรูปภาพ และผลิตคลิปวิดีโอด้วย Gemini Video AI ครบจบในที่เดียว
             </p>
           </div>
         </div>

@@ -48,7 +48,7 @@ export function DailyVideoQuotaCard({
         <div>
           <h2 className="font-display text-base text-foreground flex items-center gap-2">
             <Film className="w-4 h-4 text-teal-500" />
-            3. เพดานโควตาสร้างวิดีโอ Google Flow / Veo 3.1 รายวัน
+            3. เพดานโควตาสร้างวิดีโอ Gemini Video AI รายวัน
           </h2>
           <p className="text-xs text-muted-foreground mt-0.5">
             จำกัดจำนวนคลิป AI สูงสุดต่อวันใน Workspace นี้ (รีเซ็ตอัตโนมัติเวลา 00:00 น. ตามเวลาไทย และไม่หักโควตาหาก API ขัดข้อง)

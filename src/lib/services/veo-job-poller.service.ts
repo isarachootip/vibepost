@@ -30,7 +30,9 @@ export interface AdvanceVeoJobsParams {
     operationName: string;
   }) => Promise<VeoOperationCheckResult>;
   downloadVideoToUploads: (params: {
-    videoUri: string;
+    videoUri?: string;
+    videoBase64?: string;
+    mimeType?: string;
     apiKey: string;
   }) => Promise<{ fileName: string; publicUrl: string }>;
 }
@@ -76,6 +78,8 @@ export async function advanceProcessingVeoJobs({
 
       const saved = await downloadVideoToUploads({
         videoUri: state.videoUri,
+        videoBase64: state.videoBase64,
+        mimeType: state.mimeType,
         apiKey,
       });
 

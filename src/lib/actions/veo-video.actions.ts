@@ -9,18 +9,11 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { getActiveWorkspaceContext } from "./workspace";
 import { getUserWorkspaceRole } from "./posts";
-import { startVeoJobSchema } from "@/lib/validations/veo-video.schema";
+import { GEMINI_VIDEO_MODEL_ID, startVeoJobSchema } from "@/lib/validations/veo-video.schema";
 import type { QuotaCheckResult } from "@/lib/services/veo-quota.service";
-import {
-  estimateVeoClipCostUsd,
-  loadSourceImageForVeo,
-  resolveVeoModelId,
-  startVeoLongRunningOperation,
-} from "@/lib/services/veo-client.service";
-import {
-  createWorkspaceLLMRunner,
-  ensureEnglishMediaPrompt,
-} from "@/lib/services/media-translator.service";
+import { estimateGeminiVideoCostUsd, formatGeminiVideoErrorThai } from "@/lib/services/veo-pricing.service";
+import { loadSourceImageForVeo, startVeoLongRunningOperation } from "@/lib/services/veo-client.service";
+import { createWorkspaceLLMRunner, ensureEnglishMediaPrompt } from "@/lib/services/media-translator.service";
 import { pollVeoJobsInDatabase } from "@/lib/services/veo-job-runner.service";
 import {
   computeWorkspaceVideoQuota,
@@ -63,7 +56,7 @@ export async function startVeoVideoJobAction(rawInput: unknown): Promise<{
     if (!geminiConfig?.apiKey) {
       return {
         success: false,
-        error: "ยังไม่ได้ตั้งค่า Google Gemini API Key ในหน้า Settings กรุณาผูกคีย์ก่อนใช้งาน Google Flow (Veo 3.1)",
+        error: "ยังไม่ได้ตั้งค่า Google Gemini API Key ในหน้า Settings กรุณาผูกคีย์ก่อนใช้งาน Gemini Video AI",
       };
     }
 
@@ -76,7 +69,7 @@ export async function startVeoVideoJobAction(rawInput: unknown): Promise<{
       };
     }
 
-    const { prompt, modelTier, aspectRatio, durationSeconds, sourceImageUrl } = parsed.data;
+    const { prompt, resolution, aspectRatio, durationSeconds, sourceImageUrl } = parsed.data;
     const englishReady = await ensureEnglishMediaPrompt(prompt, {
       llmRunner: createWorkspaceLLMRunner(geminiConfig),
     });
@@ -84,11 +77,12 @@ export async function startVeoVideoJobAction(rawInput: unknown): Promise<{
       ? await loadSourceImageForVeo(sourceImageUrl, UPLOAD_DIR)
       : undefined;
 
-    const modelName = resolveVeoModelId(modelTier);
+    const modelName = GEMINI_VIDEO_MODEL_ID;
     const { operationName } = await startVeoLongRunningOperation({
       apiKey: geminiConfig.apiKey,
       modelName,
       englishPrompt: englishReady.englishPrompt,
+      resolution,
       aspectRatio,
       durationSeconds,
       sourceImage,
@@ -101,12 +95,13 @@ export async function startVeoVideoJobAction(rawInput: unknown): Promise<{
         prompt,
         englishPrompt: englishReady.englishPrompt,
         modelName,
+        resolution,
         aspectRatio,
         durationSeconds,
         sourceImageUrl: sourceImageUrl ?? null,
         operationName,
         status: "PROCESSING",
-        estimatedCost: estimateVeoClipCostUsd(modelTier, durationSeconds),
+        estimatedCost: estimateGeminiVideoCostUsd(resolution, durationSeconds),
       },
     });
 
@@ -117,7 +112,10 @@ export async function startVeoVideoJobAction(rawInput: unknown): Promise<{
   } catch (err: unknown) {
     return {
       success: false,
-      error: err instanceof Error ? err.message : "เกิดข้อผิดพลาดในการส่งคำขอไปยัง Google Veo 3.1",
+      error:
+        err instanceof Error
+          ? formatGeminiVideoErrorThai(err.message)
+          : "เกิดข้อผิดพลาดในการส่งคำขอไปยัง Gemini Video AI",
     };
   }
 }

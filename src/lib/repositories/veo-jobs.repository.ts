@@ -10,6 +10,7 @@ export interface VeoJobItemDTO {
   prompt: string;
   englishPrompt: string;
   modelName: string;
+  resolution: string;
   aspectRatio: string;
   durationSeconds: number;
   sourceImageUrl: string | null;
@@ -25,6 +26,7 @@ export function mapVeoJobRowToDTO(row: {
   prompt: string;
   englishPrompt: string;
   modelName: string;
+  resolution: string;
   aspectRatio: string;
   durationSeconds: number;
   sourceImageUrl: string | null;
@@ -39,6 +41,7 @@ export function mapVeoJobRowToDTO(row: {
     prompt: row.prompt,
     englishPrompt: row.englishPrompt,
     modelName: row.modelName,
+    resolution: row.resolution,
     aspectRatio: row.aspectRatio,
     durationSeconds: row.durationSeconds,
     sourceImageUrl: row.sourceImageUrl,

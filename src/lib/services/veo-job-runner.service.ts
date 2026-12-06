@@ -23,7 +23,7 @@ const prismaVeoPollerStore: VeoJobPollerStore = {
       },
       data: {
         status: "FAILED",
-        errorMessage: "หมดเวลารอผลจาก Google Veo (เกิน 30 นาที)",
+        errorMessage: "หมดเวลารอผลจาก Gemini Video AI (เกิน 30 นาที — คืนโควตาให้แล้ว)",
       },
     });
 
@@ -107,9 +107,10 @@ export async function pollVeoJobsInDatabase(workspaceId?: string) {
     store: prismaVeoPollerStore,
     checkOperation: ({ apiKey, operationName }) =>
       checkVeoOperationState({ apiKey, operationName }),
-    downloadVideoToUploads: ({ videoUri, apiKey }) =>
+    downloadVideoToUploads: ({ videoUri, videoBase64, apiKey }) =>
       downloadVeoVideoToUploads({
         videoUri,
+        videoBase64,
         apiKey,
         uploadDir: UPLOAD_DIR,
         publicBaseUrl: PUBLIC_BASE_URL,

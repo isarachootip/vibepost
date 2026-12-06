@@ -7,10 +7,11 @@ import { Textarea } from "@/components/ui/textarea";
 import type {
   VeoAspectRatio,
   VeoDurationSeconds,
-  VeoModelTier,
+  VideoResolution,
 } from "@/lib/validations/veo-video.schema";
 import type { QuotaCheckResult } from "@/lib/services/veo-quota.service";
 import { VeoSourceImageInput } from "./VeoSourceImageInput";
+import { VeoVideoSettingsBar } from "./VeoVideoSettingsBar";
 import {
   Film,
   Image as ImageIcon,
@@ -32,7 +33,7 @@ interface VeoFlowGeneratorPanelProps {
   quota: QuotaCheckResult | null;
   onReExtract: () => void;
   onSubmitJob: (opts: {
-    modelTier: VeoModelTier;
+    resolution: VideoResolution;
     aspectRatio: VeoAspectRatio;
     durationSeconds: VeoDurationSeconds;
   }) => void;
@@ -52,9 +53,9 @@ export function VeoFlowGeneratorPanel({
   onSubmitJob,
 }: VeoFlowGeneratorPanelProps) {
   const [mode, setMode] = useState<"text" | "image">(sourceImageUrl ? "image" : "text");
-  const [modelTier, setModelTier] = useState<VeoModelTier>("FAST");
+  const [resolution, setResolution] = useState<VideoResolution>("720p");
   const [aspectRatio, setAspectRatio] = useState<VeoAspectRatio>("9:16");
-  const [durationSeconds, setDurationSeconds] = useState<VeoDurationSeconds>(6);
+  const [durationSeconds, setDurationSeconds] = useState<VeoDurationSeconds>(8);
 
   const quotaBlocked = quota ? !quota.allowed : false;
 
@@ -100,7 +101,7 @@ export function VeoFlowGeneratorPanel({
         <div className="p-3 bg-amber-500/12 border border-amber-500/30 rounded-xl text-xs text-amber-700 dark:text-amber-300 font-semibold">
           ⚠️ ยังไม่ได้ตั้งค่า Google Gemini API Key — ไปผูกคีย์ที่หน้า{" "}
           <a href="/dashboard/settings" className="underline font-extrabold">Settings</a>{" "}
-          เพื่อเปิดใช้งาน Google Flow (Veo 3.1)
+          เพื่อเปิดใช้งาน Gemini Video AI (Omni 1.2 Flash)
         </div>
       )}
 
@@ -137,56 +138,26 @@ export function VeoFlowGeneratorPanel({
         />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div>
-          <Label className="text-[11px] font-bold text-muted-foreground block mb-1">โมเดล Google Flow</Label>
-          <select
-            value={modelTier}
-            onChange={(e) => setModelTier(e.target.value as VeoModelTier)}
-            className="w-full h-10 px-3 rounded-xl text-xs font-bold bg-[var(--surface-elevated)] border border-border/70 text-foreground"
-          >
-            <option value="FAST">⚡ Veo 3.1 Fast (เร็ว &amp; ประหยัด)</option>
-            <option value="STANDARD">🎬 Veo 3.1 Standard (Cinematic)</option>
-          </select>
-        </div>
-
-        <div>
-          <Label className="text-[11px] font-bold text-muted-foreground block mb-1">สัดส่วนวิดีโอ</Label>
-          <select
-            value={aspectRatio}
-            onChange={(e) => setAspectRatio(e.target.value as VeoAspectRatio)}
-            className="w-full h-10 px-3 rounded-xl text-xs font-bold bg-[var(--surface-elevated)] border border-border/70 text-foreground"
-          >
-            <option value="9:16">📱 9:16 (Reels / TikTok / Shorts)</option>
-            <option value="16:9">🖥️ 16:9 (YouTube / Facebook)</option>
-          </select>
-        </div>
-
-        <div>
-          <Label className="text-[11px] font-bold text-muted-foreground block mb-1">ความยาวคลิป</Label>
-          <select
-            value={durationSeconds}
-            onChange={(e) => setDurationSeconds(Number(e.target.value) as VeoDurationSeconds)}
-            className="w-full h-10 px-3 rounded-xl text-xs font-bold bg-[var(--surface-elevated)] border border-border/70 text-foreground"
-          >
-            <option value={4}>4 วินาที</option>
-            <option value={6}>6 วินาที (แนะนำ)</option>
-            <option value={8}>8 วินาที</option>
-          </select>
-        </div>
-      </div>
+      <VeoVideoSettingsBar
+        resolution={resolution}
+        aspectRatio={aspectRatio}
+        durationSeconds={durationSeconds}
+        onResolutionChange={setResolution}
+        onAspectRatioChange={setAspectRatio}
+        onDurationChange={setDurationSeconds}
+      />
 
       <Button
         type="button"
         variant="tactile"
         disabled={submitting || extracting || !hasGeminiKey || quotaBlocked || !prompt.trim() || (mode === "image" && !sourceImageUrl)}
-        onClick={() => onSubmitJob({ modelTier, aspectRatio, durationSeconds })}
+        onClick={() => onSubmitJob({ resolution, aspectRatio, durationSeconds })}
         className="w-full h-11 rounded-xl font-bold text-xs flex items-center justify-center gap-2"
       >
         {submitting ? (
-          <><Loader2 className="w-4 h-4 animate-spin" /> กำลังส่งคำขอไปยัง Google Veo 3.1...</>
+          <><Loader2 className="w-4 h-4 animate-spin" /> กำลังส่งคำขอไปยัง Gemini Video AI...</>
         ) : (
-          <><Film className="w-4 h-4" /> 🚀 เริ่มสร้างวิดีโอ Google Flow (ทำงานเบื้องหลัง ปิดหน้าต่างได้)</>
+          <><Film className="w-4 h-4" /> 🚀 เริ่มสร้างวิดีโอ Gemini AI (ทำงานเบื้องหลัง ปิดหน้าต่างได้)</>
         )}
       </Button>
     </div>

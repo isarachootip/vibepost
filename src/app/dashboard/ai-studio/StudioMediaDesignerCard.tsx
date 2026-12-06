@@ -50,7 +50,7 @@ export function StudioMediaDesignerCard({
         <div className="flex items-center gap-2.5 border-b border-border/60 pb-3">
           <Film className="w-5 h-5 text-teal-500" />
           <h2 className="font-display font-bold text-foreground text-lg">
-            2. ออกแบบรูปภาพหรือวิดีโอ (Google Flow)
+            2. ออกแบบรูปภาพหรือวิดีโอ (Gemini Video AI)
           </h2>
         </div>
 
@@ -104,7 +104,7 @@ export function StudioMediaDesignerCard({
                 className="w-full h-11 rounded-xl font-bold text-xs flex items-center justify-center gap-2"
               >
                 <Clapperboard className="w-4 h-4" />
-                🎬 สร้างวิดีโอเคลื่อนไหวจากภาพนี้ด้วย Google Flow (Veo 3.1)
+                🎬 สร้างวิดีโอเคลื่อนไหวจากภาพนี้ด้วย Gemini Video AI
               </Button>
             )}
 
@@ -123,7 +123,7 @@ export function StudioMediaDesignerCard({
                 onClick={onOpenVideoModal}
                 className="font-bold text-xs h-10 rounded-xl flex items-center justify-center gap-1.5"
               >
-                <Film className="w-3.5 h-3.5 text-teal-500" /> สตูดิโอวิดีโอ Veo 3.1
+                <Film className="w-3.5 h-3.5 text-teal-500" /> สตูดิโอวิดีโอ Gemini AI
               </Button>
             </div>
           </div>
@@ -132,7 +132,7 @@ export function StudioMediaDesignerCard({
             <ImageIcon className="w-12 h-12 opacity-40 mb-3" />
             <p className="font-display font-bold text-foreground/85 text-sm">เนรมิตสื่อประกอบบทความ</p>
             <p className="text-xs text-muted-foreground mt-1 max-w-[260px] mb-5">
-              สร้างรูปภาพด้วย Imagen หรือสร้างคลิปวิดีโอพร้อมเสียงด้วย Google Flow (Veo 3.1)
+              สร้างรูปภาพด้วย Imagen หรือสร้างคลิปวิดีโอพร้อมเสียงด้วย Gemini Video AI (Omni 1.2)
             </p>
 
             <div className="grid grid-cols-2 gap-3 w-full max-w-sm">
@@ -148,7 +148,7 @@ export function StudioMediaDesignerCard({
                 onClick={onOpenVideoModal}
                 className="font-bold text-xs h-11 rounded-xl flex items-center justify-center gap-1.5"
               >
-                <Film className="w-4 h-4 text-teal-500" /> 🎬 Google Flow (Veo 3.1)
+                <Film className="w-4 h-4 text-teal-500" /> 🎬 Gemini Video AI
               </Button>
             </div>
           </div>

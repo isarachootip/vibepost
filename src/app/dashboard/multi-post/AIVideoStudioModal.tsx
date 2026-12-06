@@ -108,10 +108,10 @@ export function AIVideoStudioModal({
         <DialogHeader className="mb-2">
           <DialogTitle className="font-display text-2xl font-extrabold tracking-tight text-foreground flex items-center gap-2">
             <Clapperboard className="w-6 h-6 text-primary" />
-            Google Flow &amp; AI Video Studio
+            Gemini Video AI &amp; Stock Studio
           </DialogTitle>
           <DialogDescription className="text-muted-foreground font-medium text-xs">
-            สร้างคลิปพร้อมเสียงด้วยโมเดล Google Veo 3.1 (Text / Image-to-Video) แบบทำงานเบื้องหลัง หรือเลือกคลิปสต็อกฟรีด้วยตนเอง
+            สร้างคลิปพร้อมเสียงด้วยโมเดล Gemini Omni 1.2 Flash (Text / Image-to-Video สูงสุด 15 วิ) แบบทำงานเบื้องหลัง หรือเลือกคลิปสต็อกฟรี
           </DialogDescription>
         </DialogHeader>
 
@@ -123,7 +123,7 @@ export function AIVideoStudioModal({
               studioTab === "veo" ? "bg-[var(--surface-elevated)] text-foreground shadow-xs border border-border/70" : "text-muted-foreground"
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-primary" /> 🎬 Google Flow (Veo 3.1 AI)
+            <Sparkles className="w-3.5 h-3.5 text-primary" /> 🎬 Gemini Video AI (Omni 1.2)
           </button>
           <button
             type="button"

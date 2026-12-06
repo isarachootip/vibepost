@@ -47,7 +47,8 @@ export function VeoActiveJobsList({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[300px] overflow-y-auto pr-1">
         {jobs.map((job) => {
-          const isFast = job.modelName.includes("fast");
+          const isLegacyVeo = job.modelName.startsWith("veo-");
+          const modelLabel = isLegacyVeo ? "🎬 Veo 3.1 (Legacy)" : "✨ Gemini Omni 1.2";
           return (
             <div
               key={job.id}
@@ -56,7 +57,7 @@ export function VeoActiveJobsList({
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[var(--surface-recessed)] border border-border/60 text-foreground">
-                    {isFast ? "⚡ Veo 3.1 Fast" : "🎬 Veo 3.1 Std"} • {job.aspectRatio} • {job.durationSeconds}s
+                    {modelLabel} • {job.resolution || "720p"} • {job.aspectRatio} • {job.durationSeconds}s
                   </span>
 
                   {job.status === "PROCESSING" && (
@@ -87,7 +88,7 @@ export function VeoActiveJobsList({
 
               {job.status === "FAILED" && (
                 <div className="p-2.5 rounded-xl bg-destructive/12 border border-destructive/25 text-[11px] text-destructive font-semibold">
-                  {job.errorMessage || "Google Veo ไม่สามารถสร้างคลิปนี้ได้"}
+                  {job.errorMessage || "Gemini Video AI ไม่สามารถสร้างคลิปนี้ได้ (คืนโควตาให้แล้ว)"}
                 </div>
               )}
 

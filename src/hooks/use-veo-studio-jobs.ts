@@ -10,7 +10,7 @@ import type { QuotaCheckResult } from "@/lib/services/veo-quota.service";
 import type {
   VeoAspectRatio,
   VeoDurationSeconds,
-  VeoModelTier,
+  VideoResolution,
 } from "@/lib/validations/veo-video.schema";
 
 export function useVeoStudioJobs(isOpen: boolean, setError: (msg: string) => void) {
@@ -51,7 +51,7 @@ export function useVeoStudioJobs(isOpen: boolean, setError: (msg: string) => voi
     async (params: {
       prompt: string;
       sourceImageUrl: string | null;
-      modelTier: VeoModelTier;
+      resolution: VideoResolution;
       aspectRatio: VeoAspectRatio;
       durationSeconds: VeoDurationSeconds;
     }) => {
@@ -60,7 +60,7 @@ export function useVeoStudioJobs(isOpen: boolean, setError: (msg: string) => voi
       try {
         const res = await startVeoVideoJobAction({
           prompt: params.prompt,
-          modelTier: params.modelTier,
+          resolution: params.resolution,
           aspectRatio: params.aspectRatio,
           durationSeconds: params.durationSeconds,
           sourceImageUrl: params.sourceImageUrl || undefined,
@@ -70,7 +70,7 @@ export function useVeoStudioJobs(isOpen: boolean, setError: (msg: string) => voi
           if (res.quota) setQuota(res.quota);
         } else {
           if (res.quota) setQuota(res.quota);
-          setError(res.error || "ไม่สามารถเริ่มสร้างวิดีโอ Google Veo 3.1 ได้");
+          setError(res.error || "ไม่สามารถเริ่มสร้างวิดีโอ Gemini Video AI ได้");
         }
       } finally {
         setSubmittingVeo(false);

@@ -62,7 +62,7 @@ export function StudioUsageStatsBar({ stats }: { stats: StudioAIUsageStats }) {
           <span className="text-xs font-bold text-muted-foreground">ครั้ง</span>
         </h3>
         <span className="text-[11px] text-muted-foreground font-medium block">
-          Imagen &amp; Google Flow (Veo 3.1)
+          Imagen &amp; Gemini Video AI
         </span>
       </div>
     </div>
