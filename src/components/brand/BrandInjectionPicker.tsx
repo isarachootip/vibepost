@@ -7,7 +7,7 @@ import type {
   TextBrandInjectionOptions,
   WorkspaceBrandProfileDTO,
 } from "@/lib/validations/brand-profile.schema";
-import { Building2, Settings2 } from "lucide-react";
+import { Building2, Check, Settings2 } from "lucide-react";
 
 interface BrandInjectionPickerProps {
   profile: WorkspaceBrandProfileDTO | null;
@@ -138,7 +138,7 @@ export function BrandInjectionPicker({
                   !item.available
                     ? "opacity-45 border-border/40 text-muted-foreground cursor-not-allowed"
                     : checked
-                      ? "neu-tint-primary border-primary/40 text-primary-ink cursor-pointer"
+                      ? "neu-selected-primary cursor-pointer"
                       : "neu-raised border-border/60 text-muted-foreground hover:text-foreground cursor-pointer"
                 }`}
               >
@@ -149,8 +149,18 @@ export function BrandInjectionPicker({
                   onChange={(e) =>
                     onChange({ ...options, [item.key]: e.target.checked })
                   }
-                  className="size-3.5 accent-primary rounded cursor-pointer disabled:cursor-not-allowed"
+                  className="sr-only"
                 />
+                <span
+                  aria-hidden="true"
+                  className={`size-4 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
+                    checked
+                      ? "bg-primary border-primary text-primary-foreground"
+                      : "border-[var(--border-control)] bg-transparent text-transparent"
+                  }`}
+                >
+                  <Check className="size-2.5 stroke-[3]" />
+                </span>
                 <span>{item.label}</span>
               </label>
             );

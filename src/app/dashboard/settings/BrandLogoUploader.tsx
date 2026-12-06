@@ -152,7 +152,7 @@ export function BrandLogoUploader({
                     onClick={() => onChange({ logoPosition: pos.id })}
                     className={`px-2 py-1.5 rounded-lg text-[11px] font-bold border transition-all ${
                       logoPosition === pos.id
-                        ? "neu-tint-primary border-primary/40"
+                        ? "neu-selected-primary"
                         : "neu-raised border-[var(--border)] text-muted-foreground hover:text-foreground"
                     }`}
                   >

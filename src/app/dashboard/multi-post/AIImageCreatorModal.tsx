@@ -206,7 +206,7 @@ export function AIImageCreatorModal({
                 {STYLES.map((item) => (
                   <button key={item.id} type="button" onClick={() => setSelectedStyle(item.id)}
                     className={`p-2 text-left rounded-xl border text-xs transition-all flex flex-col ${
-                      selectedStyle === item.id ? "neu-tint-primary" : "border-border/60 bg-[var(--surface-recessed)]/65 hover:border-border text-foreground"
+                      selectedStyle === item.id ? "neu-selected-primary" : "border-border/60 bg-[var(--surface-recessed)]/65 hover:border-border text-foreground"
                     }`}>
                     <span className="font-bold">{item.label}</span>
                     <span className="text-[10px] text-muted-foreground">{item.desc}</span>
@@ -221,7 +221,7 @@ export function AIImageCreatorModal({
                 {PROVIDERS.map((prov) => (
                   <button key={prov.id} type="button" onClick={() => setSelectedProvider(prov.id)}
                     className={`w-full p-2 text-left rounded-xl border text-xs transition-all flex flex-col ${
-                      selectedProvider === prov.id ? "neu-tint-primary" : "border-border/60 bg-[var(--surface-recessed)]/65 hover:border-border text-foreground"
+                      selectedProvider === prov.id ? "neu-selected-primary" : "border-border/60 bg-[var(--surface-recessed)]/65 hover:border-border text-foreground"
                     }`}>
                     <span className="font-bold">{prov.label}</span>
                     <span className="text-[10px] text-muted-foreground">{prov.desc}</span>

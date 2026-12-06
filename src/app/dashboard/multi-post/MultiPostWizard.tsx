@@ -192,7 +192,7 @@ export function MultiPostWizard({ connections }: { connections: Connection[] }) 
                       onClick={() => toggleChannel(conn.id)}
                       className={`p-4 rounded-xl border text-left transition-all ${
                         isActive
-                          ? "neu-tint-primary"
+                          ? "neu-selected-primary"
                           : "neu-pressed border-border/60 hover:border-border text-foreground"
                       }`}
                     >
@@ -365,7 +365,7 @@ export function MultiPostWizard({ connections }: { connections: Connection[] }) 
                   onClick={() => setถูกเลือกแล้วContent(variant)}
                   className={`p-5 rounded-2xl border cursor-pointer transition-all ${
                     selectedContent === variant
-                      ? "neu-tint-primary ring-2 ring-primary/25"
+                      ? "neu-selected-primary"
                       : "neu-pressed border-border/60 hover:border-border"
                   }`}
                 >

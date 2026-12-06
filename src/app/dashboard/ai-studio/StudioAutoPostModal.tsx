@@ -314,7 +314,7 @@ export function StudioAutoPostModal({
                               onClick={() => toggleChannel(conn.id)}
                               className={`p-3 rounded-xl border text-left transition-all text-xs flex items-center justify-between gap-2 ${
                                 isChecked
-                                  ? "neu-tint-primary font-bold"
+                                  ? "neu-selected-primary font-bold"
                                   : "neu-pressed border-border/60 text-muted-foreground hover:text-foreground"
                               }`}
                             >

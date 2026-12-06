@@ -175,7 +175,7 @@ export function AIArticleWriterModal({
                       onClick={() => setSelectedTone(tone.id)}
                       className={`p-3 text-left rounded-xl border text-xs transition-all duration-200 flex flex-col ${
                         selectedTone === tone.id
-                          ? "neu-tint-primary"
+                          ? "neu-selected-primary"
                           : "border-border/60 bg-[var(--surface-recessed)]/65 hover:border-border text-foreground"
                       }`}
                     >

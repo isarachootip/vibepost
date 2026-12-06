@@ -67,6 +67,14 @@
   --primary-ink: #a78bfa;
   --primary-foreground: #ffffff;
   --team: #14b8a6;
+  --selected-primary-bg: rgba(139, 92, 246, 0.16);
+  --selected-primary-border: rgba(167, 139, 250, 0.55);
+  --selected-primary-ink: #ddd6fe;
+  --selected-primary-ring: rgba(139, 92, 246, 0.28);
+  --selected-teal-bg: rgba(20, 184, 166, 0.16);
+  --selected-teal-border: rgba(45, 212, 191, 0.5);
+  --selected-teal-ink: #99f6e4;
+  --selected-teal-ring: rgba(20, 184, 166, 0.25);
   --border: rgba(255, 255, 255, 0.09);
   --border-control: rgba(255, 255, 255, 0.14);
   --neu-dark: rgba(5, 7, 12, 0.78);
@@ -118,6 +126,14 @@
   --primary-ink: #5b21b6;
   --primary-foreground: #ffffff;
   --team: #0d9488;
+  --selected-primary-bg: rgba(109, 40, 217, 0.1);
+  --selected-primary-border: rgba(109, 40, 217, 0.45);
+  --selected-primary-ink: #4c1d95;
+  --selected-primary-ring: rgba(109, 40, 217, 0.18);
+  --selected-teal-bg: rgba(13, 148, 136, 0.1);
+  --selected-teal-border: rgba(13, 148, 136, 0.45);
+  --selected-teal-ink: #0f766e;
+  --selected-teal-ring: rgba(13, 148, 136, 0.18);
   --border: rgba(20, 22, 31, 0.11);
   --border-control: rgba(20, 22, 31, 0.16);
   --neu-dark: rgba(163, 173, 198, 0.62);
@@ -226,6 +242,33 @@
     box-shadow:
       0 6px 18px -4px rgba(20, 184, 166, 0.45),
       inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  }
+
+  .neu-tint-primary > *,
+  .neu-tint-teal > * {
+    --foreground: #ffffff;
+    --muted-foreground: rgba(255, 255, 255, 0.84);
+    --primary: #ffffff;
+    --primary-ink: #ffffff;
+    --team: #ffffff;
+  }
+
+  .neu-selected-primary {
+    background-color: var(--selected-primary-bg);
+    border-color: var(--selected-primary-border);
+    color: var(--selected-primary-ink);
+    box-shadow:
+      0 0 0 1px var(--selected-primary-ring),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  .neu-selected-teal {
+    background-color: var(--selected-teal-bg);
+    border-color: var(--selected-teal-border);
+    color: var(--selected-teal-ink);
+    box-shadow:
+      0 0 0 1px var(--selected-teal-ring),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
 
   .neu-mesh-card {

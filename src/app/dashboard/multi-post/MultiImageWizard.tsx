@@ -417,7 +417,7 @@ export function MultiImageWizard({
               </div>
 
               {filledSlots.length > 0 && (
-                <div className="mt-3 p-3 neu-tint-teal rounded-xl">
+                <div className="mt-3 p-3 neu-selected-teal border rounded-xl">
                   <p className="text-xs font-bold">
                     🖼️ {filledSlots.length} รูปจะรวมอยู่ใน <span className="underline">1 Post</span> แบบ Facebook Album
                   </p>
@@ -436,7 +436,7 @@ export function MultiImageWizard({
                     onClick={() => toggleChannel(c.id)}
                     className={`px-4 py-2 rounded-xl border text-sm font-medium transition-all ${
                       selectedChannels.includes(c.id)
-                        ? "neu-tint-teal"
+                        ? "neu-selected-teal font-bold"
                         : "neu-pressed border-border/60 text-muted-foreground hover:text-foreground"
                     }`}
                   >
@@ -531,7 +531,7 @@ export function MultiImageWizard({
                   onClick={() => setSelectedContent(v)}
                   className={`p-4 rounded-xl border cursor-pointer transition-all ${
                     selectedContent === v
-                      ? "neu-tint-teal ring-2 ring-teal-500/25"
+                      ? "neu-selected-teal"
                       : "neu-pressed border-border/60 hover:border-border"
                   }`}
                 >

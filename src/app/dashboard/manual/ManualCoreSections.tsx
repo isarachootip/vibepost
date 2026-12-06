@@ -18,7 +18,7 @@ export function ManualSectionHeading({
         className={`w-10 h-10 rounded-2xl flex items-center justify-center font-mono font-bold shrink-0 ${
           accentSolid
             ? "bg-primary text-white shadow-md shadow-primary/25"
-            : "neu-tint-primary text-primary border border-primary/25"
+            : "neu-selected-primary border"
         }`}
       >
         {stepNumber}
@@ -64,7 +64,7 @@ export function ManualCoreSections({ shouldShow }: { shouldShow: (id: string) =>
             })}
           </div>
 
-          <div className="p-4 rounded-2xl neu-tint-primary border border-primary/25 text-xs text-foreground/90 leading-relaxed">
+          <div className="p-4 rounded-2xl neu-selected-primary border text-xs text-foreground leading-relaxed">
             💡 <strong>คำแนะนำสำหรับ Trainer:</strong> เน้นย้ำให้ผู้เข้ารับการอบรมทราบว่าระบบมี Fallback Protection ทั้งรูปภาพและวิดีโอ แม้ว่าโควตา API หรือเครือข่ายจะมีปัญหา ระบบจะดึงภาพสต็อกสวยงามมาใส่ให้ทันทีเพื่อไม่ให้ขั้นตอนการโพสต์สะดุด
           </div>
         </article>

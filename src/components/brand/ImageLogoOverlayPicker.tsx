@@ -78,7 +78,7 @@ export function ImageLogoOverlayPicker({
                   onClick={() => onChangePosition(corner.id)}
                   className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
                     logoPosition === corner.id
-                      ? "neu-tint-primary border-primary/40"
+                      ? "neu-selected-primary"
                       : "neu-raised border-border/60 text-muted-foreground hover:text-foreground"
                   }`}
                 >

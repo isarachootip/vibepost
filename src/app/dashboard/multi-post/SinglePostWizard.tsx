@@ -300,7 +300,7 @@ function SinglePostWizardInner({
                       onClick={() => toggleChannel(conn.id)}
                       className={`p-4 rounded-xl border text-left transition-all ${
                         isActive
-                          ? "neu-tint-primary"
+                          ? "neu-selected-primary"
                           : "neu-pressed border-border/60 hover:border-border text-foreground"
                       }`}
                     >
@@ -495,7 +495,7 @@ function SinglePostWizardInner({
                   <LayoutTemplate className="text-primary w-5 h-5" /> ตรวจสอบเนื้อหาและกำหนดเวลาเผยแพร่
                 </h3>
                 {isFromStudio && (
-                  <span className="inline-flex items-center gap-1.5 text-xs neu-tint-primary font-bold px-2.5 py-1 rounded-md mt-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs neu-selected-primary border font-bold px-2.5 py-1 rounded-md mt-2">
                     <Sparkles className="w-3.5 h-3.5" /> นำเข้าข้อมูลจาก AI Studio เรียบร้อยแล้ว
                   </span>
                 )}
@@ -554,7 +554,7 @@ function SinglePostWizardInner({
                       onClick={() => setSelectedContent(variant)}
                       className={`p-4 rounded-2xl border cursor-pointer transition-all ${
                         selectedContent === variant
-                          ? "neu-tint-primary ring-2 ring-primary/25"
+                          ? "neu-selected-primary"
                           : "neu-pressed border-border/60 hover:border-border"
                       }`}
                     >

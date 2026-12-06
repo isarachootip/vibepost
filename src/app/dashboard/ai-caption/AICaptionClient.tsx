@@ -288,7 +288,7 @@ export function AICaptionClient({
               >
                 <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-4 transition-all
                   ${isDragOver ? "neu-tint-primary" : "neu-raised group-hover:neu-tint-primary"}`}>
-                  <Upload className={`w-8 h-8 transition-colors ${isDragOver ? "text-primary" : "text-muted-foreground group-hover:text-primary"}`} />
+                  <Upload className={`w-8 h-8 transition-colors ${isDragOver ? "text-white" : "text-muted-foreground group-hover:text-white"}`} />
                 </div>
                 <p className="font-bold text-foreground text-sm mb-1">
                   ลากวางไฟล์ที่นี่ หรือคลิกเพื่อเลือก
@@ -455,7 +455,7 @@ export function AICaptionClient({
               <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
                 <div className="relative mb-6">
                   <div className="w-20 h-20 rounded-full neu-tint-primary flex items-center justify-center">
-                    <Wand2 className="w-10 h-10 text-primary animate-bounce" />
+                    <Wand2 className="w-10 h-10 text-white animate-bounce" />
                   </div>
                   <div className="absolute -top-1 -right-1 w-6 h-6 bg-teal-400 rounded-full animate-ping" />
                 </div>
@@ -547,7 +547,7 @@ export function AICaptionClient({
                     <Wand2 className="w-12 h-12 text-primary/70" />
                   </div>
                   <div className="absolute -bottom-2 -right-2 w-10 h-10 rounded-xl neu-tint-teal flex items-center justify-center">
-                    <Sparkles className="w-5 h-5 text-teal-500" />
+                    <Sparkles className="w-5 h-5 text-white" />
                   </div>
                 </div>
                 <p className="font-bold text-foreground text-base">ยังไม่มีแคปชัน</p>

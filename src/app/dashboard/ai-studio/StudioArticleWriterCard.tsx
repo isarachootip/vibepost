@@ -177,11 +177,23 @@ export function StudioArticleWriterCard({
                   key={fmt.id}
                   type="button"
                   onClick={() => onSelectFormat(fmt.id)}
-                  className={`p-3 text-left rounded-xl border text-xs transition-all flex flex-col ${
-                    isSelected ? "neu-tint-primary" : "neu-pressed border-border/60 text-muted-foreground hover:text-foreground"
-                  } ${!hasContent ? "opacity-65" : ""}`}
+                  className={`p-3 text-left rounded-xl border text-xs transition-all flex flex-col cursor-pointer ${
+                    isSelected
+                      ? "neu-selected-primary"
+                      : "neu-pressed border-border/60 text-muted-foreground hover:text-foreground"
+                  }`}
                 >
-                  <span className="font-bold">{fmt.label}</span>
+                  <div className="flex items-center justify-between gap-2 w-full">
+                    <span className={`font-bold ${isSelected ? "" : "text-foreground"}`}>{fmt.label}</span>
+                    <span
+                      title={hasContent ? "มีเนื้อหาแล้ว" : "ยังไม่มีเนื้อหา"}
+                      className={`size-2 rounded-full shrink-0 ${
+                        hasContent
+                          ? "bg-emerald-500"
+                          : "border border-muted-foreground/50 bg-transparent"
+                      }`}
+                    />
+                  </div>
                   <span className="text-[10px] text-muted-foreground mt-1">{fmt.desc}</span>
                 </button>
               );

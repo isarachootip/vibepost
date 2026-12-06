@@ -25,7 +25,7 @@ export function ManualHeaderAndTracker({
       {/* Top Hero Banner */}
       <header className="relative overflow-hidden rounded-[2rem] neu-raised neu-mesh-card neu-grain p-8 md:p-11">
         <div className="relative z-10 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full neu-tint-primary border border-primary/25 text-xs font-bold tracking-wide text-primary">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full neu-selected-primary border text-xs font-bold tracking-wide">
             <BookOpen className="size-3.5" />
             VibePost Official Training &amp; User Manual
           </div>
@@ -122,7 +122,7 @@ export function ManualHeaderAndTracker({
                 onClick={() => onToggleStep(step.id)}
                 className={`p-4 rounded-2xl border transition-all cursor-pointer select-none flex items-start gap-3 ${
                   isDone
-                    ? "neu-tint-teal border-teal-500/30"
+                    ? "neu-selected-teal"
                     : "neu-pressed border-[var(--hairline-border)] hover:border-primary/40"
                 }`}
               >
